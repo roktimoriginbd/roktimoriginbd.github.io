@@ -18,6 +18,7 @@ window.SITE_CONFIG = {
   "vision": "To establish Roktim Origin BD as a recognizable and trusted Bangladeshi entertainment production brand.",
   "upcomingTitle": "সন্তানহীন গৃহবধূ পার্ট ২",
   "upcomingText": "শীঘ্রই আসছে Roktim Origin BD-তে। নতুন নাটকের খবর সবার আগে পেতে YouTube channel-টি Subscribe করে রাখুন।",
+  "youtubeApiKey": "",
   "adminPin": "roktim123",
   "videos": [
     { "id": "rTMxaH7ev6U", "title": "ক্ষমতার দাপট | Khomota Dapot", "views": "746K views" },

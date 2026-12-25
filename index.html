@@ -10,7 +10,32 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://i.ytimg.com/vi/rTMxaH7ev6U/hqdefault.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e11d48'/><text x='50' y='70' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>R</text></svg>">
-<script src="config.js"></script>
+<script src="config.js?v=3">
+function fmtNum(n){ n=+n; if(n>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,'')+'M'; if(n>=1e3) return (n/1e3).toFixed(1).replace(/\.0$/,'')+'K'; return ''+n; }
+async function liveViews(){
+  const key = cfg.youtubeApiKey; if(!key) return;
+  try{
+    const cache = JSON.parse(localStorage.getItem('roktimLiveViews')||'null');
+    let data = (cache && Date.now()-cache.t < 30*60*1000) ? cache.d : null;
+    if(!data){
+      const ids = (cfg.videos||[]).map(v=>ytId(v.id)).filter(Boolean).join(',');
+      const [vr, cr] = await Promise.all([
+        fetch('https://www.googleapis.com/youtube/v3/videos?part=statistics&id='+ids+'&key='+key).then(r=>r.json()),
+        fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=@roktimoriginbd&key='+key).then(r=>r.json())
+      ]);
+      data = {views:{}, subs:null};
+      (vr.items||[]).forEach(it=>{ data.views[it.id]=it.statistics.viewCount; });
+      if(cr.items && cr.items[0]) data.subs = cr.items[0].statistics.subscriberCount;
+      localStorage.setItem('roktimLiveViews', JSON.stringify({t:Date.now(), d:data}));
+    }
+    document.querySelectorAll('[data-view-id]').forEach(el=>{
+      const v = data.views[el.getAttribute('data-view-id')];
+      if(v) el.textContent = '▶ ' + fmtNum(v) + ' views';
+    });
+    if(data.subs && $('statSubs')) $('statSubs').textContent = fmtNum(data.subs);
+  }catch(e){}
+}
+</script>
 <style>
 :root{--accent:#e11d48;--bg:#12060a;--bg2:#1d0a12;--card:#241019;--text:#fff7f8;--muted:#d8b7bf;--line:rgba(255,255,255,.12);--gold:#fbbf24}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -152,7 +177,7 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
       <div class="stats">
         <div><b id="statVideos">0</b><span>নাটক এই site-এ</span></div>
         <div><b>746K+</b><span>সবচেয়ে বেশি দেখা নাটক</span></div>
-        <div><b>171K</b><span>YouTube subscribers</span></div>
+        <div><b id="statSubs">171K</b><span>YouTube subscribers</span></div>
       </div>
     </div>
     <div class="featured" id="featured" role="button" aria-label="Featured video play"></div>
@@ -212,11 +237,11 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
   <section id="contact">
     <div class="sec-head"><div><h2>📞 যোগাযোগ / Contact Us</h2><p>Thank you for your interest in Roktim Origin BD. For official business enquiries, production collaboration, copyright-related matters, and other professional communications, please contact us through our official communication channels.</p></div></div>
     <div class="contact-grid">
-      <div class="contact-card"><b>✉️ Business Email</b><a id="contactEmail"></a></div>
-      <div class="contact-card"><b>📱 Business Phone / WhatsApp</b><a id="contactPhone"></a></div>
-      <div class="contact-card"><b>📍 Location</b><span id="contactLocation"></span></div>
-      <div class="contact-card"><b>▶ YouTube</b><a id="contactYoutube" target="_blank" rel="noopener">@RoktimOriginBD</a></div>
-      <div class="contact-card"><b>f Facebook</b><a id="contactFacebook" target="_blank" rel="noopener">facebook.com/roktimoriginBD</a></div>
+      <div class="contact-card"><b>✉️ Business Email</b><a id="contactEmail" href="mailto:roktimbusiness160@gmail.com">roktimbusiness160@gmail.com</a></div>
+      <div class="contact-card"><b>📱 Business Phone / WhatsApp</b><a id="contactPhone" href="https://wa.me/8801878901122">+8801878901122</a></div>
+      <div class="contact-card"><b>📍 Location</b><span id="contactLocation">Dhaka, Bangladesh</span></div>
+      <div class="contact-card"><b>▶ YouTube</b><a id="contactYoutube" href="https://youtube.com/@roktimoriginbd" target="_blank" rel="noopener">@RoktimOriginBD</a></div>
+      <div class="contact-card"><b>f Facebook</b><a id="contactFacebook" href="https://facebook.com/roktimoriginBD" target="_blank" rel="noopener">facebook.com/roktimoriginBD</a></div>
       <div class="contact-card"><b>🌐 Official Website</b><a href="https://roktimoriginbd.github.io/">roktimoriginbd.github.io</a></div>
     </div>
     <p style="color:var(--muted)">We appreciate your interest in working with Roktim Origin BD.</p>
@@ -233,7 +258,7 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
 </main>
 
 <footer><div class="wrap foot">
-  <div><b class="brandName"></b><br><span id="footTag"></span><br>Stories That Connect People.<br>Official Platforms: YouTube | Facebook | Website<br>© <span id="year"></span> <span class="brandName"></span>. All Rights Reserved.</div>
+  <div><img class="logo-img foot-logo" src="logo.png" alt="Roktim Origin BD logo" style="width:72px;height:72px;margin-bottom:10px"><br><b class="brandName"></b><br><span id="footTag"></span><br>Stories That Connect People.<br>Official Platforms: YouTube | Facebook | Website<br>© <span id="year"></span> <span class="brandName"></span>. All Rights Reserved.</div>
   <div class="foot-links">
     <a id="footYoutube" target="_blank" rel="noopener">YouTube</a>
     <a id="footFacebook" target="_blank" rel="noopener">Facebook</a>
@@ -332,7 +357,7 @@ function renderVideos(){
   const q = ($('search').value||'').toLowerCase();
   const list = (cfg.videos||[]).filter(v => v.title.toLowerCase().includes(q));
   $('videoGrid').innerHTML = list.length ? list.map(v =>
-    '<article class="card" onclick=\'playById("'+esc(v.id)+'")\'><div class="thumb"><img loading="lazy" src="'+thumb(v.id)+'" alt=""><i>▶</i></div><div class="card-body"><h3>'+esc(v.title)+'</h3><div class="meta">▶ '+esc(v.views||'YouTube-এ দেখুন')+'</div></div></article>'
+    '<article class="card" onclick=\'playById("'+esc(v.id)+'")\'><div class="thumb"><img loading="lazy" src="'+thumb(v.id)+'" alt=""><i>▶</i></div><div class="card-body"><h3>'+esc(v.title)+'</h3><div class="meta" data-view-id="'+esc(v.id)+'">▶ '+esc(v.views||'YouTube-এ দেখুন')+'</div></div></article>'
   ).join('') : '<div class="empty">কোনো নাটক পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';
 }
 $('search').addEventListener('input', renderVideos);
@@ -352,7 +377,7 @@ const TEXT_FIELDS = [
   ['youtube','YouTube channel link'],['facebook','Facebook page link'],['email','Business email'],['phone','Business phone / WhatsApp'],['location','Location'],
   ['upcomingTitle','Upcoming নাটকের নাম'],['upcomingText','Upcoming-এর লেখা','textarea'],
   ['about','About লেখা','textarea'],['mission','Mission লেখা','textarea'],['vision','Vision লেখা','textarea'],
-  ['adminPin','Customize PIN (বদলে নিজেরটা দিন)']
+  ['youtubeApiKey','YouTube API key (live views-এর জন্য)'],['adminPin','Customize PIN (বদলে নিজেরটা দিন)']
 ];
 const PRESETS = ['#e11d48','#dc2626','#ea580c','#d97706','#059669','#0284c7','#7c3aed','#db2777'];
 let unlocked = false;
@@ -406,7 +431,7 @@ function resetAll(){ if(confirm('সব change মুছে আগের মত�
 function checkAdminMode(){ if(location.hash==='#admin' || new URLSearchParams(location.search).has('admin')) document.body.classList.add('admin-mode'); }
 window.addEventListener('hashchange', checkAdminMode);
 checkAdminMode();
-render();
+render(); liveViews();
 </script>
 </body>
 </html>
