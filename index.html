@@ -134,7 +134,9 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:34px 0 42px;colo
 @media(max-width:560px){.gallery{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}}
 .customize-btn{display:none!important}
 body.admin-mode .customize-btn{display:inline-flex!important;position:fixed;right:10px;bottom:10px;z-index:60;width:30px;height:30px;padding:0;border-radius:50%;align-items:center;justify-content:center;font-size:14px;opacity:.35;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer}
-body.admin-mode .customize-btn:hover{opacity:1}
+body.admin-mode .customize-btn{opacity:0;pointer-events:none;transition:opacity .3s}
+body.admin-mode .customize-btn.show{opacity:.35;pointer-events:auto}
+body.admin-mode .customize-btn.show:hover{opacity:1}
 /* player + customize */
 .overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);display:none;place-items:center;padding:16px}
 .overlay.open{display:grid}
@@ -475,5 +477,10 @@ function closeLightbox(){ document.getElementById('lightbox').classList.remove('
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLightbox(); });
 </script>
 <button class="customize-btn" onclick="openCustomize()" title="Customize">⚙️</button>
+<script>
+addEventListener('scroll',()=>{ const b=document.querySelector('.customize-btn'); if(!b) return;
+  const nearBottom = innerHeight + scrollY >= document.body.scrollHeight - 300;
+  b.classList.toggle('show', nearBottom); },{passive:true});
+</script>
 </body>
 </html>
