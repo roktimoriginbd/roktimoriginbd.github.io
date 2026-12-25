@@ -1,6 +1,4 @@
 // Roktim Origin BD — site settings
-// Customize panel theke change kore "config.js Download" kore ei file-ta replace korlei
-// sob visitor notun setting dekhbe. Chaile ekhane haateo edit korte paro.
 window.SITE_CONFIG = {
   "siteTitle": "Roktim Origin BD",
   "tagline": "Official Bangladeshi Drama & Entertainment",
@@ -18,16 +16,48 @@ window.SITE_CONFIG = {
   "vision": "To establish Roktim Origin BD as a recognizable and trusted Bangladeshi entertainment production brand.",
   "upcomingTitle": "সন্তানহীন গৃহবধূ পার্ট ২",
   "upcomingText": "শীঘ্রই আসছে Roktim Origin BD-তে। নতুন নাটকের খবর সবার আগে পেতে YouTube channel-টি Subscribe করে রাখুন।",
-  "youtubeApiKey": "",
-  "adminPin": "roktim123",
+  "youtubeApiKey": "AIzaSyBEYnVzky4bJKQmtRKwbshAKGCllZyAWpk",
+  "adminPin": "Roktim Origin BD 26 12 2005@#",
   "videos": [
-    { "id": "rTMxaH7ev6U", "title": "ক্ষমতার দাপট | Khomota Dapot", "views": "746K views" },
-    { "id": "6dnBiwa-AUo", "title": "দুর্ভাগা মা | Durvaga Ma", "views": "542K views" },
-    { "id": "G_Edemwvguw", "title": "আধুনিক বউয়ের বোন | Modern Bouer Bon", "views": "389K views" },
-    { "id": "uSz4kWWDooo", "title": "ভোজনরসিক জামাই | Vijon Roshik Jamai", "views": "381K views" },
-    { "id": "Be71SA3A-Cc", "title": "তোর পথ চেয়ে | Tor Poth Cheye", "views": "339K views" },
-    { "id": "J1j4SH9QoaM", "title": "বোকা ছেলের প্রেম | Boka Chele Prem", "views": "170K views" },
-    { "id": "GFQvrFnN3fQ", "title": "সন্তানহীন গৃহবধূ পার্ট ২ | SontanHin Greho Bodhu", "views": "YouTube-এ দেখুন" },
-    { "id": "R6Rh9bUVIr8", "title": "চড়ুইভাতির অশরীরী আত্মা | Churui Vati Oshoriri Atta", "views": "84K views" }
+    {
+      "id": "rTMxaH7ev6U",
+      "title": "ক্ষমতার দাপট | Khomota Dapot",
+      "views": "746K views"
+    },
+    {
+      "id": "6dnBiwa-AUo",
+      "title": "দুর্ভাগা মা | Durvaga Ma",
+      "views": "542K views"
+    },
+    {
+      "id": "G_Edemwvguw",
+      "title": "আধুনিক বউয়ের বোন | Modern Bouer Bon",
+      "views": "389K views"
+    },
+    {
+      "id": "uSz4kWWDooo",
+      "title": "ভোজনরসিক জামাই | Vijon Roshik Jamai",
+      "views": "381K views"
+    },
+    {
+      "id": "Be71SA3A-Cc",
+      "title": "তোর পথ চেয়ে | Tor Poth Cheye",
+      "views": "339K views"
+    },
+    {
+      "id": "J1j4SH9QoaM",
+      "title": "বোকা ছেলের প্রেম | Boka Chele Prem",
+      "views": "170K views"
+    },
+    {
+      "id": "GFQvrFnN3fQ",
+      "title": "সন্তানহীন গৃহবধূ পার্ট ২ | SontanHin Greho Bodhu",
+      "views": "YouTube-এ দেখুন"
+    },
+    {
+      "id": "R6Rh9bUVIr8",
+      "title": "চড়ুইভাতির অশরীরী আত্মা | Churui Vati Oshoriri Atta",
+      "views": "84K views"
+    }
   ]
 };
