@@ -373,17 +373,21 @@ const TEXT_FIELDS = [
   ['youtube','YouTube channel link'],['facebook','Facebook page link'],['email','Business email'],['phone','Business phone / WhatsApp'],['location','Location'],
   ['upcomingTitle','Upcoming নাটকের নাম'],['upcomingText','Upcoming-এর লেখা','textarea'],
   ['about','About লেখা','textarea'],['mission','Mission লেখা','textarea'],['vision','Vision লেখা','textarea'],
-  ['youtubeApiKey','YouTube API key (live views-এর জন্য)'],['adminPin','Customize PIN (বদলে নিজেরটা দিন)']
+  ['youtubeApiKey','YouTube API key (live views-এর জন্য)'],['newPin','নতুন Customize PIN (খালি রাখলে আগেরটাই থাকবে, লুকানো থাকবে)']
 ];
 const PRESETS = ['#e11d48','#dc2626','#ea580c','#d97706','#059669','#0284c7','#7c3aed','#db2777'];
 let unlocked = false;
 function openCustomize(){ $('drawer').classList.add('open'); if(unlocked) buildPanel(); setTimeout(()=>{ if(!unlocked) $('pinInput').focus(); },60); }
 function closeCustomize(){ $('drawer').classList.remove('open'); }
 $('pinInput').addEventListener('keydown', e=>{ if(e.key==='Enter') checkPin(); });
-function checkPin(){
-  if($('pinInput').value === (cfg.adminPin||'')){ unlocked=true; $('pinGate').style.display='none'; $('panel').style.display='block'; buildPanel(); }
+async function pinHash(v){ const b=await crypto.subtle.digest('SHA-256', new TextEncoder().encode('roktim-origin:'+v)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+async function checkPin(){
+  const v=$('pinInput').value;
+  const ok = cfg.adminPinHash ? (await pinHash(v))===cfg.adminPinHash : v===(cfg.adminPin||'');
+  if(ok){ unlocked=true; $('pinGate').style.display='none'; $('panel').style.display='block'; buildPanel(); }
   else toast('❌ PIN ভুল হয়েছে');
 }
+async function applyNewPin(){ if(cfg.newPin){ cfg.adminPinHash=await pinHash(cfg.newPin); delete cfg.adminPin; } delete cfg.newPin; }
 function buildPanel(){
   $('fields').innerHTML = TEXT_FIELDS.map(([k,label,type]) =>
     '<div class="field"><label>'+label+'</label>' +
@@ -409,10 +413,10 @@ function buildVideoFields(){
 function addVideo(){ cfg.videos.push({id:'',title:'নতুন নাটকের নাম',views:''}); render(); buildVideoFields(); toast('নতুন video যোগ হয়েছে — YouTube link paste করুন'); }
 function delVideo(i){ if(confirm('এই video-টা মুছে ফেলবেন?')){ cfg.videos.splice(i,1); render(); buildVideoFields(); } }
 function moveVideo(i,d){ const j=i+d; if(j<0||j>=cfg.videos.length) return; [cfg.videos[i],cfg.videos[j]]=[cfg.videos[j],cfg.videos[i]]; render(); buildVideoFields(); }
-function cleanCfg(){ const c=JSON.parse(JSON.stringify(cfg)); c.videos=(c.videos||[]).map(v=>({id:ytId(v.id),title:v.title,views:v.views||''})).filter(v=>v.id); return c; }
-function savePreview(){ cfg=cleanCfg(); localStorage.setItem('roktimOriginCfg', JSON.stringify(cfg)); render(); buildPanel(); toast('✅ Save হয়েছে — এই browser-এ preview দেখাচ্ছে'); }
-function downloadConfig(){
-  cfg=cleanCfg(); localStorage.setItem('roktimOriginCfg', JSON.stringify(cfg)); render();
+function cleanCfg(){ const c=JSON.parse(JSON.stringify(cfg)); delete c.newPin; c.videos=(c.videos||[]).map(v=>({id:ytId(v.id),title:v.title,views:v.views||''})).filter(v=>v.id); return c; }
+async function savePreview(){ await applyNewPin(); cfg=cleanCfg(); localStorage.setItem('roktimOriginCfg', JSON.stringify(cfg)); render(); buildPanel(); toast('✅ Save হয়েছে — এই browser-এ preview দেখাচ্ছে'); }
+async function downloadConfig(){
+  await applyNewPin(); cfg=cleanCfg(); localStorage.setItem('roktimOriginCfg', JSON.stringify(cfg)); render();
   const text = '// Roktim Origin BD — site settings\nwindow.SITE_CONFIG = ' + JSON.stringify(cfg,null,2) + ';\n';
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/javascript'})); a.download='config.js'; a.click(); URL.revokeObjectURL(a.href);
   toast('⬇️ config.js download হয়েছে — GitHub-এ upload করে Commit করুন');
