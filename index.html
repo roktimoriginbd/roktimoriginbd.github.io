@@ -115,7 +115,9 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:34px 0 42px;colo
 .foot-links a:hover,.foot-links button:hover{color:var(--gold)}
 .foot-links button{background:none;border:0;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
 .logo-img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none;background:#fff}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-flow:dense}
+.gallery img.sz-m{grid-column:span 2}
+.gallery img.sz-l{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid var(--line);transition:.25s}
 .gallery img:hover{transform:scale(1.03)}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
@@ -215,7 +217,7 @@ button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
 
   <section id="gallery">
     <div class="sec-head"><div><h2>📸 আমাদের প্রযোজনা</h2><p>Roktim Origin BD — Stories That Connect People.</p></div></div>
-    <div class="gallery"><img loading="lazy" src="gallery/g1.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g2.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g3.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g4.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g5.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g6.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g7.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g8.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g9.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g10.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g11.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g12.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g13.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g14.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g15.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g16.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g17.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g18.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g19.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g20.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g21.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g22.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g23.jpg" alt="Roktim Origin BD character"></div>
+    <div class="gallery" id="galleryGrid"></div>
   </section>
 
   <section id="about">
@@ -296,6 +298,9 @@ button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
       <p style="color:var(--muted);font-size:14px;line-height:1.6">নতুন video যোগ করতে YouTube link paste করে title লিখুন। ↑ ↓ দিয়ে সাজান, প্রথম video-টাই উপরে বড় করে দেখাবে।</p>
       <div id="videoFields"></div>
       <button class="mini" onclick="addVideo()">➕ নতুন video যোগ করুন</button>
+      <h3 style="margin:18px 0 8px">📸 গ্যালারির ছবি</h3>
+      <div id="galleryFields"></div>
+      <button class="mini" onclick="addPhoto()">➕ নতুন ছবি যোগ করুন</button>
       <div class="sticky-actions">
         <button class="btn btn-accent" onclick="savePreview()">💾 Save (preview)</button>
         <button class="btn btn-ghost" onclick="downloadConfig()">⬇️ config.js Download (live করার জন্য)</button>
@@ -356,7 +361,12 @@ function render(){
   const f = (cfg.videos||[])[0];
   $('featured').innerHTML = f ? '<img src="'+thumb(f.id)+'" alt=""><span class="play"><i>▶</i></span><span class="featured-label"><small>⭐ সবচেয়ে জনপ্রিয়</small>'+esc(f.title)+'</span>' : '';
   $('featured').onclick = () => f && play(f);
-  renderVideos();
+  renderVideos(); renderGallery();
+}
+function defaultGallery(){ return Array.from({length:23},(_,i)=>({src:'gallery/g'+(i+1)+'.jpg',size:'s'})); }
+function renderGallery(){
+  const g = (cfg.gallery && cfg.gallery.length) ? cfg.gallery : defaultGallery();
+  $('galleryGrid').innerHTML = g.map(x=>'<img loading="lazy" class="sz-'+esc(x.size||'s')+'" src="'+esc(x.src)+'" alt="Roktim Origin BD character">').join('');
 }
 function renderVideos(){
   const q = ($('search').value||'').toLowerCase();
@@ -407,7 +417,7 @@ function buildPanel(){
   $('swatches').innerHTML = PRESETS.map(c =>
     '<button class="sw'+(cfg.accent===c?' on':'')+'" style="background:'+c+'" onclick="setAccent(\''+c+'\')" aria-label="'+c+'"></button>'
   ).join('') + '<input type="color" value="'+esc(cfg.accent||'#e11d48')+'" oninput="setAccent(this.value)" title="নিজের রঙ">';
-  buildVideoFields();
+  buildVideoFields(); buildGalleryFields();
 }
 function setAccent(c){ cfg.accent=c; render(); buildPanel(); }
 function buildVideoFields(){
@@ -415,14 +425,27 @@ function buildVideoFields(){
     '<div class="vid-edit"><img src="'+thumb(v.id)+'" alt="">' +
     '<div class="field"><label>Video '+(i+1)+' — Title</label><input value="'+esc(v.title)+'" oninput="cfg.videos['+i+'].title=this.value;render()"></div>' +
     '<div class="field"><label>YouTube link</label><input value="https://youtu.be/'+esc(v.id)+'" onchange="cfg.videos['+i+'].id=ytId(this.value);render();buildVideoFields()"></div>' +
-    '<div class="field"><label>Views লেখা</label><input value="'+esc(v.views||'')+'" oninput="cfg.videos['+i+'].views=this.value;render()"></div>' +
     '<div class="row-btns"><button class="mini" onclick="moveVideo('+i+',-1)">↑ উপরে</button><button class="mini" onclick="moveVideo('+i+',1)">↓ নিচে</button><button class="mini danger" onclick="delVideo('+i+')">🗑 মুছুন</button></div></div>'
   ).join('');
 }
 function addVideo(){ cfg.videos.push({id:'',title:'নতুন নাটকের নাম',views:''}); render(); buildVideoFields(); toast('নতুন video যোগ হয়েছে — YouTube link paste করুন'); }
 function delVideo(i){ if(confirm('এই video-টা মুছে ফেলবেন?')){ cfg.videos.splice(i,1); render(); buildVideoFields(); } }
 function moveVideo(i,d){ const j=i+d; if(j<0||j>=cfg.videos.length) return; [cfg.videos[i],cfg.videos[j]]=[cfg.videos[j],cfg.videos[i]]; render(); buildVideoFields(); }
-function cleanCfg(){ const c=JSON.parse(JSON.stringify(cfg)); delete c.newPin; c.videos=(c.videos||[]).map(v=>({id:ytId(v.id),title:v.title,views:v.views||''})).filter(v=>v.id); return c; }
+function ensureGallery(){ if(!cfg.gallery || !cfg.gallery.length) cfg.gallery = defaultGallery(); }
+function buildGalleryFields(){
+  ensureGallery();
+  $('galleryFields').innerHTML = cfg.gallery.map((x,i) =>
+    '<div class="vid-edit"><img src="'+esc(x.src)+'" alt="">' +
+    '<div class="field"><label>ছবি '+(i+1)+' — image link</label><input value="'+esc(x.src)+'" onchange="cfg.gallery['+i+'].src=this.value;render();buildGalleryFields()"></div>' +
+    '<div class="field"><label>Size</label><select onchange="cfg.gallery['+i+'].size=this.value;render()">' +
+    ['s','m','l'].map(z=>'<option value="'+z+'"'+((x.size||'s')===z?' selected':'')+'>'+({s:'ছোট',m:'মাঝারি (চওড়া)',l:'বড়'})[z]+'</option>').join('') + '</select></div>' +
+    '<div class="row-btns"><button class="mini" onclick="movePhoto('+i+',-1)">↑ উপরে</button><button class="mini" onclick="movePhoto('+i+',1)">↓ নিচে</button><button class="mini danger" onclick="delPhoto('+i+')">🗑 মুছুন</button></div></div>'
+  ).join('');
+}
+function addPhoto(){ ensureGallery(); cfg.gallery.push({src:'',size:'s'}); render(); buildGalleryFields(); toast('নতুন ছবি যোগ হয়েছে — image link paste করুন'); }
+function delPhoto(i){ if(confirm('এই ছবিটা মুছে ফেলবেন?')){ cfg.gallery.splice(i,1); render(); buildGalleryFields(); } }
+function movePhoto(i,d){ const j=i+d; if(j<0||j>=cfg.gallery.length) return; [cfg.gallery[i],cfg.gallery[j]]=[cfg.gallery[j],cfg.gallery[i]]; render(); buildGalleryFields(); }
+function cleanCfg(){ const c=JSON.parse(JSON.stringify(cfg)); delete c.newPin; c.videos=(c.videos||[]).map(v=>({id:ytId(v.id),title:v.title,views:v.views||''})).filter(v=>v.id); c.gallery=(c.gallery||[]).filter(x=>x.src); return c; }
 async function savePreview(){ await applyNewPin(); cfg=cleanCfg(); localStorage.setItem('roktimOriginCfg', JSON.stringify(cfg)); render(); buildPanel(); toast('✅ Save হয়েছে — এই browser-এ preview দেখাচ্ছে'); }
 async function downloadConfig(){
   await applyNewPin(); cfg=cleanCfg(); localStorage.setItem('roktimOriginCfg', JSON.stringify(cfg)); render();
