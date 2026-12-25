@@ -10,7 +10,9 @@ window.SITE_CONFIG = {
   "accent": "#e11d48",
   "youtube": "https://youtube.com/@roktimoriginbd",
   "facebook": "https://facebook.com/roktimoriginBD",
-  "email": "",
+  "email": "roktimbusiness160@gmail.com",
+  "phone": "+8801878901122",
+  "location": "Dhaka, Bangladesh",
   "about": "Roktim Origin BD is a Bangladeshi drama and entertainment production brand dedicated to creating Bengali entertainment content. We work with our own production team to develop and produce Bengali dramas and storytelling-based entertainment. Our work focuses on creativity, storytelling, entertainment, and connecting with audiences through original productions.",
   "mission": "Our mission is to create engaging Bengali entertainment and deliver meaningful stories to our viewers.",
   "vision": "To establish Roktim Origin BD as a recognizable and trusted Bangladeshi entertainment production brand.",
@@ -19,11 +21,12 @@ window.SITE_CONFIG = {
   "adminPin": "roktim123",
   "videos": [
     { "id": "rTMxaH7ev6U", "title": "ক্ষমতার দাপট | Khomota Dapot", "views": "746K views" },
-    { "id": "G_Edemwvguw", "title": "দুর্ভাগা মা | Durvaga Ma", "views": "542K views" },
-    { "id": "J1j4SH9QoaM", "title": "আধুনিক বউয়ের বোন | Modern Bouer Bon", "views": "389K views" },
-    { "id": "6dnBiwa-AUo", "title": "ভোজনরসিক জামাই | Vijon Roshik Jamai", "views": "381K views" },
+    { "id": "6dnBiwa-AUo", "title": "দুর্ভাগা মা | Durvaga Ma", "views": "542K views" },
+    { "id": "G_Edemwvguw", "title": "আধুনিক বউয়ের বোন | Modern Bouer Bon", "views": "389K views" },
+    { "id": "uSz4kWWDooo", "title": "ভোজনরসিক জামাই | Vijon Roshik Jamai", "views": "381K views" },
     { "id": "Be71SA3A-Cc", "title": "তোর পথ চেয়ে | Tor Poth Cheye", "views": "339K views" },
-    { "id": "R6Rh9bUVIr8", "title": "বোকা ছেলের প্রেম | Boka Chele Prem", "views": "170K views" },
-    { "id": "GFQvrFnN3fQ", "title": "চড়ুইভাতির অশরীরী আত্মা | Churui Vati Oshoriri Atta", "views": "84K views" }
+    { "id": "J1j4SH9QoaM", "title": "বোকা ছেলের প্রেম | Boka Chele Prem", "views": "170K views" },
+    { "id": "GFQvrFnN3fQ", "title": "সন্তানহীন গৃহবধূ পার্ট ২ | SontanHin Greho Bodhu", "views": "YouTube-এ দেখুন" },
+    { "id": "R6Rh9bUVIr8", "title": "চড়ুইভাতির অশরীরী আত্মা | Churui Vati Oshoriri Atta", "views": "84K views" }
   ]
 };

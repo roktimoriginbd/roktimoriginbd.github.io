@@ -83,6 +83,19 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:34px 0 42px;colo
 .foot-links{display:flex;gap:18px;font-weight:800;flex-wrap:wrap}
 .foot-links a:hover,.foot-links button:hover{color:var(--gold)}
 .foot-links button{background:none;border:0;color:var(--muted);font:inherit;font-weight:800;cursor:pointer}
+.logo-img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none;background:#fff}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid var(--line);transition:.25s}
+.gallery img:hover{transform:scale(1.03)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.contact-card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left}
+.contact-card b{display:block;font-size:15px;color:var(--gold);margin-bottom:7px}
+.contact-card a,.contact-card span{font-weight:800;word-break:break-all}
+.contact-card a:hover{color:var(--gold)}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}.contact-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gallery{grid-template-columns:repeat(2,1fr)}.contact-grid{grid-template-columns:1fr}}
+.customize-btn{display:none!important}
+body.admin-mode .customize-btn{display:inline-flex!important}
 /* player + customize */
 .overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);display:none;place-items:center;padding:16px}
 .overlay.open{display:grid}
@@ -118,9 +131,9 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#top"><span class="logo-mark" id="logoMark">R</span><span><span id="logoTitle">Roktim Origin BD</span><small id="logoTag">Drama &amp; Entertainment</small></span></a>
-  <nav class="nav-links"><a href="#videos">নাটক</a><a href="#upcoming">আসছে</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a></nav>
+  <nav class="nav-links"><a href="#videos">নাটক</a><a href="#upcoming">আসছে</a><a href="#gallery">গ্যালারি</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a></nav>
   <span style="margin-left:auto;display:flex;gap:9px" id="navBtns">
-    <button class="btn btn-ghost btn-small" onclick="openCustomize()">⚙️ Customize</button>
+    <button class="btn btn-ghost btn-small customize-btn" onclick="openCustomize()">⚙️ Customize</button>
     <a class="btn btn-accent btn-small" id="navSubscribe" target="_blank" rel="noopener">▶ Subscribe</a>
   </span>
 </div></header>
@@ -139,7 +152,7 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
       <div class="stats">
         <div><b id="statVideos">0</b><span>নাটক এই site-এ</span></div>
         <div><b>746K+</b><span>সবচেয়ে বেশি দেখা নাটক</span></div>
-        <div><b>100%</b><span>বাংলা গল্প</span></div>
+        <div><b>171K</b><span>YouTube subscribers</span></div>
       </div>
     </div>
     <div class="featured" id="featured" role="button" aria-label="Featured video play"></div>
@@ -161,6 +174,15 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
     <div class="upcoming">
       <div><small>✨ Upcoming • শীঘ্রই আসছে</small><h3 id="upcomingTitle"></h3><p id="upcomingText"></p></div>
       <a class="btn btn-ghost" id="upcomingBtn" target="_blank" rel="noopener">🔔 Subscribe করে রাখুন</a>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="sec-head"><div><h2>📸 আমাদের প্রযোজনা</h2><p>Roktim Origin BD — Stories That Connect People.</p></div></div>
+    <div class="gallery">
+      <img loading="lazy" src="gallery/g1.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g2.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g3.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g4.jpg" alt="Roktim Origin BD production">
+      <img loading="lazy" src="gallery/g5.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g6.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g7.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g8.jpg" alt="Roktim Origin BD production">
+      <img loading="lazy" src="gallery/g9.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g10.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g11.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g12.jpg" alt="Roktim Origin BD production">
     </div>
   </section>
 
@@ -187,7 +209,20 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
     <p class="own"><span class="brandName"></span> respects intellectual property rights and is committed to responsible content publishing. Original productions created by <span class="brandName"></span> and its production team are protected under applicable copyright laws and agreements. Unauthorized copying, redistribution, or commercial use of our original content without appropriate permission is not permitted. For copyright-related enquiries or licensing requests, please contact us through our official platforms<span id="emailLine"></span>.</p></div>
   </section>
 
-  <div class="cta" id="contact">
+  <section id="contact">
+    <div class="sec-head"><div><h2>📞 যোগাযোগ / Contact Us</h2><p>Thank you for your interest in Roktim Origin BD. For official business enquiries, production collaboration, copyright-related matters, and other professional communications, please contact us through our official communication channels.</p></div></div>
+    <div class="contact-grid">
+      <div class="contact-card"><b>✉️ Business Email</b><a id="contactEmail"></a></div>
+      <div class="contact-card"><b>📱 Business Phone / WhatsApp</b><a id="contactPhone"></a></div>
+      <div class="contact-card"><b>📍 Location</b><span id="contactLocation"></span></div>
+      <div class="contact-card"><b>▶ YouTube</b><a id="contactYoutube" target="_blank" rel="noopener">@RoktimOriginBD</a></div>
+      <div class="contact-card"><b>f Facebook</b><a id="contactFacebook" target="_blank" rel="noopener">facebook.com/roktimoriginBD</a></div>
+      <div class="contact-card"><b>🌐 Official Website</b><a href="https://roktimoriginbd.github.io/">roktimoriginbd.github.io</a></div>
+    </div>
+    <p style="color:var(--muted)">We appreciate your interest in working with Roktim Origin BD.</p>
+  </section>
+
+  <div class="cta">
     <h2>নতুন নাটক মিস করতে চান না তো?</h2>
     <p>প্রতি নতুন নাটক সবার আগে পেতে YouTube channel Subscribe করুন আর Facebook page-এ follow করে সঙ্গে থাকুন।</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
@@ -198,11 +233,11 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
 </main>
 
 <footer><div class="wrap foot">
-  <div><b class="brandName"></b><br><span id="footTag"></span><br>© <span id="year"></span> <span class="brandName"></span>. All Rights Reserved.</div>
+  <div><b class="brandName"></b><br><span id="footTag"></span><br>Stories That Connect People.<br>Official Platforms: YouTube | Facebook | Website<br>© <span id="year"></span> <span class="brandName"></span>. All Rights Reserved.</div>
   <div class="foot-links">
     <a id="footYoutube" target="_blank" rel="noopener">YouTube</a>
     <a id="footFacebook" target="_blank" rel="noopener">Facebook</a>
-    <button onclick="openCustomize()">⚙️ Customize</button>
+    <button class="customize-btn" onclick="openCustomize()">⚙️ Customize</button>
   </div>
 </div></footer>
 
@@ -277,7 +312,13 @@ function render(){
   document.querySelectorAll('.brandName').forEach(e=>e.textContent=cfg.siteTitle);
   ['navSubscribe','heroYoutube','upcomingBtn','ctaYoutube','footYoutube'].forEach(id=>$(id).href=cfg.youtube||'#');
   ['heroFacebook','ctaFacebook','footFacebook'].forEach(id=>$(id).href=cfg.facebook||'#');
-  $('emailLine').textContent = cfg.email ? ' or email: ' + cfg.email : '';
+  const _email = cfg.email || 'roktimbusiness160@gmail.com';
+  const _phone = cfg.phone || '+8801878901122';
+  $('emailLine').textContent = ' or email: ' + _email;
+  $('contactEmail').textContent = _email; $('contactEmail').href = 'mailto:' + _email;
+  $('contactPhone').textContent = _phone; $('contactPhone').href = 'https://wa.me/' + _phone.replace(/[^0-9]/g,'');
+  $('contactLocation').textContent = cfg.location || 'Dhaka, Bangladesh';
+  $('contactYoutube').href = cfg.youtube; $('contactFacebook').href = cfg.facebook;
   $('statVideos').textContent = (cfg.videos||[]).length;
   const words = ['গ্রামের গল্প','হাসির গল্প','বাংলা নাটক','সফিক','হাসি • সেলিম','Bangla Comedy','Gramer Golpo','নতুন নাটক'];
   const strip = words.map(w=>'<span>✦ <b>'+esc(w)+'</b></span>').join('');
@@ -308,7 +349,7 @@ document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closePlayer(); c
 const TEXT_FIELDS = [
   ['siteTitle','Site-এর নাম'],['tagline','Tagline'],['heroBadge','উপরের badge লেখা'],
   ['heroTitle','বড় headline'],['heroText','Headline-এর নিচের লেখা','textarea'],
-  ['youtube','YouTube channel link'],['facebook','Facebook page link'],['email','Business email (খালি রাখা যাবে)'],
+  ['youtube','YouTube channel link'],['facebook','Facebook page link'],['email','Business email'],['phone','Business phone / WhatsApp'],['location','Location'],
   ['upcomingTitle','Upcoming নাটকের নাম'],['upcomingText','Upcoming-এর লেখা','textarea'],
   ['about','About লেখা','textarea'],['mission','Mission লেখা','textarea'],['vision','Vision লেখা','textarea'],
   ['adminPin','Customize PIN (বদলে নিজেরটা দিন)']
@@ -362,6 +403,9 @@ function importConfig(input){
   input.value='';
 }
 function resetAll(){ if(confirm('সব change মুছে আগের মতো করে ফেলবেন?')){ localStorage.removeItem('roktimOriginCfg'); cfg=JSON.parse(JSON.stringify(DEFAULTS)); render(); buildPanel(); toast('↩️ আগের মতো হয়ে গেছে'); } }
+function checkAdminMode(){ if(location.hash==='#admin' || new URLSearchParams(location.search).has('admin')) document.body.classList.add('admin-mode'); }
+window.addEventListener('hashchange', checkAdminMode);
+checkAdminMode();
 render();
 </script>
 </body>
