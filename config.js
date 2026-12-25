@@ -17,7 +17,6 @@ window.SITE_CONFIG = {
   "upcomingTitle": "সন্তানহীন গৃহবধূ পার্ট ২",
   "upcomingText": "শীঘ্রই আসছে Roktim Origin BD-তে। নতুন নাটকের খবর সবার আগে পেতে YouTube channel-টি Subscribe করে রাখুন।",
   "youtubeApiKey": "AIzaSyBEYnVzky4bJKQmtRKwbshAKGCllZyAWpk",
-  "adminPin": "Roktim Origin BD 26 12 2005@#",
   "videos": [
     {
       "id": "rTMxaH7ev6U",
@@ -59,5 +58,6 @@ window.SITE_CONFIG = {
       "title": "চড়ুইভাতির অশরীরী আত্মা | Churui Vati Oshoriri Atta",
       "views": "84K views"
     }
-  ]
+  ],
+  "adminPinHash": "86f849b40168d9af8a2cac9d7900cf226ba75c4f04e46c7cab0c7c367621211d"
 };
