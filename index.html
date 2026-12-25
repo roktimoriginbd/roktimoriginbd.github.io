@@ -9,7 +9,7 @@
 <meta property="og:description" content="Official Bangladeshi Drama & Entertainment Production House.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://i.ytimg.com/vi/rTMxaH7ev6U/hqdefault.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e11d48'/><text x='50' y='70' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>R</text></svg>">
+<link rel="icon" type="image/png" href="logo.png"><rect width='100' height='100' rx='22' fill='%23e11d48'/><text x='50' y='70' font-size='58' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>R</text></svg>">
 <script src="config.js?v=3">
 function fmtNum(n){ n=+n; if(n>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,'')+'M'; if(n>=1e3) return (n/1e3).toFixed(1).replace(/\.0$/,'')+'K'; return ''+n; }
 async function liveViews(){
@@ -155,7 +155,7 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
 </head>
 <body>
 <header><div class="wrap nav">
-  <a class="logo" href="#top"><span class="logo-mark" id="logoMark">R</span><span><span id="logoTitle">Roktim Origin BD</span><small id="logoTag">Drama &amp; Entertainment</small></span></a>
+  <a class="logo" href="#top"><img class="logo-img" src="logo.png" alt="Roktim Origin BD logo"><span><span id="logoTitle">Roktim Origin BD</span><small id="logoTag">Drama &amp; Entertainment</small></span></a>
   <nav class="nav-links"><a href="#videos">নাটক</a><a href="#upcoming">আসছে</a><a href="#gallery">গ্যালারি</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a></nav>
   <span style="margin-left:auto;display:flex;gap:9px" id="navBtns">
     <button class="btn btn-ghost btn-small customize-btn" onclick="openCustomize()">⚙️ Customize</button>
@@ -204,11 +204,7 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
 
   <section id="gallery">
     <div class="sec-head"><div><h2>📸 আমাদের প্রযোজনা</h2><p>Roktim Origin BD — Stories That Connect People.</p></div></div>
-    <div class="gallery">
-      <img loading="lazy" src="gallery/g1.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g2.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g3.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g4.jpg" alt="Roktim Origin BD production">
-      <img loading="lazy" src="gallery/g5.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g6.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g7.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g8.jpg" alt="Roktim Origin BD production">
-      <img loading="lazy" src="gallery/g9.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g10.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g11.jpg" alt="Roktim Origin BD production"><img loading="lazy" src="gallery/g12.jpg" alt="Roktim Origin BD production">
-    </div>
+    <div class="gallery"><img loading="lazy" src="gallery/g1.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g2.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g3.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g4.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g5.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g6.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g7.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g8.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g9.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g10.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g11.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g12.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g13.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g14.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g15.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g16.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g17.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g18.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g19.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g20.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g21.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g22.jpg" alt="Roktim Origin BD character"><img loading="lazy" src="gallery/g23.jpg" alt="Roktim Origin BD character"></div>
   </section>
 
   <section id="about">
@@ -320,7 +316,6 @@ function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('sho
 function render(){
   document.documentElement.style.setProperty('--accent', cfg.accent || '#e11d48');
   document.title = cfg.siteTitle + ' — ' + cfg.tagline;
-  $('logoMark').textContent = (cfg.siteTitle||'R').trim().charAt(0).toUpperCase();
   $('logoTitle').textContent = cfg.siteTitle;
   $('logoTag').textContent = cfg.tagline;
   $('heroBadge').textContent = cfg.heroBadge;
