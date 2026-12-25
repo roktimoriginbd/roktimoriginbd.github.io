@@ -120,6 +120,11 @@ footer{border-top:1px solid var(--line);margin-top:52px;padding:34px 0 42px;colo
 .gallery img.sz-l{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid var(--line);transition:.25s}
 .gallery img:hover{transform:scale(1.03)}
+.gallery img{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(10,5,8,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:20px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(96vw,1100px);max-height:90vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox .lb-close{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;font-size:20px;cursor:pointer}
 .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
 .contact-card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left}
 .contact-card b{display:block;font-size:15px;color:var(--gold);margin-bottom:7px}
@@ -366,7 +371,7 @@ function render(){
 function defaultGallery(){ return Array.from({length:23},(_,i)=>({src:'gallery/g'+(i+1)+'.jpg',size:'s'})); }
 function renderGallery(){
   const g = (cfg.gallery && cfg.gallery.length) ? cfg.gallery : defaultGallery();
-  $('galleryGrid').innerHTML = g.map(x=>'<img loading="lazy" class="sz-'+esc(x.size||'s')+'" src="'+esc(x.src)+'" alt="Roktim Origin BD character">').join('');
+  $('galleryGrid').innerHTML = g.map(x=>'<img loading="lazy" class="sz-'+esc(x.size||'s')+'" src="'+esc(x.src)+'" alt="Roktim Origin BD character" onclick="openLightbox(this.src)">').join('');
 }
 function renderVideos(){
   const q = ($('search').value||'').toLowerCase();
@@ -464,6 +469,12 @@ function checkAdminMode(){ if(location.hash==='#admin' || new URLSearchParams(lo
 window.addEventListener('hashchange', checkAdminMode);
 checkAdminMode();
 render(); liveViews();
+</script>
+<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()"><button class="lb-close" onclick="closeLightbox()">✕</button><img id="lightboxImg" src="" alt="Roktim Origin BD"></div>
+<script>
+function openLightbox(src){ document.getElementById('lightboxImg').src=src; document.getElementById('lightbox').classList.add('open'); }
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLightbox(); });
 </script>
 </body>
 </html>
