@@ -176,7 +176,6 @@ button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
   <a class="logo" href="#top"><img class="logo-img" src="logo.png" alt="Roktim Origin BD logo"><span><span id="logoTitle">Roktim Origin BD</span><small id="logoTag">Drama &amp; Entertainment</small></span></a>
   <nav class="nav-links"><a href="#videos">নাটক</a><a href="#upcoming">আসছে</a><a href="#gallery">গ্যালারি</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a></nav>
   <span style="margin-left:auto;display:flex;gap:9px" id="navBtns">
-    <button class="btn btn-ghost btn-small customize-btn" onclick="openCustomize()" title="Customize">⚙️</button>
     <a class="btn btn-accent btn-small" id="navSubscribe" target="_blank" rel="noopener">▶ Subscribe</a>
   </span>
 </div></header>
@@ -475,5 +474,6 @@ function openLightbox(src){ document.getElementById('lightboxImg').src=src; docu
 function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLightbox(); });
 </script>
+<button class="customize-btn" onclick="openCustomize()" title="Customize">⚙️</button>
 </body>
 </html>
