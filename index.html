@@ -16,7 +16,7 @@ function fmtNum(n){ n=+n; if(n>=1e6) return (n/1e6).toFixed(1).replace(/\.0$/,''
 async function liveViews(){
   const key = cfg.youtubeApiKey; if(!key) return;
   try{
-    const cache = JSON.parse(localStorage.getItem('roktimLiveViews')||'null');
+    const cache = JSON.parse(localStorage.getItem('roktimLiveViews2')||'null');
     let data = (cache && Date.now()-cache.t < 30*60*1000) ? cache.d : null;
     if(!data){
       const ids = (cfg.videos||[]).map(v=>ytId(v.id)).filter(Boolean).join(',');
@@ -24,24 +24,29 @@ async function liveViews(){
         fetch('https://www.googleapis.com/youtube/v3/videos?part=statistics&id='+ids+'&key='+key).then(r=>r.json()),
         fetch('https://www.googleapis.com/youtube/v3/channels?part=statistics&forHandle=@roktimoriginbd&key='+key).then(r=>r.json())
       ]);
-      data = {views:{}, subs:null};
+      data = {views:{}, subs:null, totalViews:null, videoCount:null};
       (vr.items||[]).forEach(it=>{ data.views[it.id]=it.statistics.viewCount; });
-      if(cr.items && cr.items[0]) data.subs = cr.items[0].statistics.subscriberCount;
-      localStorage.setItem('roktimLiveViews', JSON.stringify({t:Date.now(), d:data}));
+      if(cr.items && cr.items[0]){ const st=cr.items[0].statistics; data.subs=st.subscriberCount; data.totalViews=st.viewCount; data.videoCount=st.videoCount; }
+      localStorage.setItem('roktimLiveViews2', JSON.stringify({t:Date.now(), d:data}));
     }
     document.querySelectorAll('[data-view-id]').forEach(el=>{
       const v = data.views[el.getAttribute('data-view-id')];
       if(v) el.textContent = '▶ ' + fmtNum(v) + ' views';
     });
     if(data.subs && $('statSubs')) $('statSubs').textContent = fmtNum(data.subs);
+    if(data.totalViews && $('statTotalViews')) $('statTotalViews').textContent = fmtNum(data.totalViews);
+    if(data.videoCount && $('statVideos')) $('statVideos').textContent = data.videoCount;
   }catch(e){}
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--accent:#e11d48;--bg:#12060a;--bg2:#1d0a12;--card:#241019;--text:#fff7f8;--muted:#d8b7bf;--line:rgba(255,255,255,.12);--gold:#fbbf24}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:radial-gradient(1000px 500px at 85% -10%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 60%),radial-gradient(800px 420px at -10% 20%,rgba(251,191,36,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));color:var(--text);min-height:100vh}
+body{font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-size:17px;line-height:1.65;letter-spacing:.1px;background:radial-gradient(1000px 500px at 85% -10%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 60%),radial-gradient(800px 420px at -10% 20%,rgba(251,191,36,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));color:var(--text);min-height:100vh}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(18,6,10,.82);border-bottom:1px solid var(--line)}
@@ -58,7 +63,7 @@ header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rg
 .btn-small{padding:9px 15px;font-size:14px}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:54px 0 42px}
 .badge{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.07);font-weight:800;font-size:14px;color:var(--gold)}
-h1{font-size:clamp(34px,5.4vw,60px);line-height:1.14;margin:18px 0 14px}
+h1{font-family:"Noto Serif Bengali","Hind Siliguri",serif;font-weight:800;font-size:clamp(36px,5.6vw,64px);line-height:1.22;margin:18px 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
 .hero p{color:var(--muted);font-size:18px;line-height:1.65;max-width:560px}
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
@@ -76,7 +81,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.14;margin:18px 0 14px}
 @keyframes scroll{to{transform:translateX(-50%)}}
 section{padding:52px 0 8px}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-h2{font-size:clamp(27px,4vw,40px);line-height:1.2}
+h2{font-family:"Noto Serif Bengali","Hind Siliguri",serif;font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.3}
 .sec-head p{color:var(--muted);margin-top:7px}
 .search{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:12px 18px;font-size:15px;min-width:min(320px,100%);outline:none}
 .search:focus{border-color:var(--accent)}
@@ -152,6 +157,10 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:36px}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.do{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.logo small{display:none}.nav .btn{padding:9px 13px}.stats{gap:18px}.do{grid-template-columns:1fr 1fr}section{padding-top:40px}}
+.card-body h3{font-family:"Hind Siliguri",sans-serif;font-weight:600;line-height:1.45}
+.hero p,.section-head p{font-size:18px;line-height:1.75}
+.stat b,.stats b{font-family:"Noto Serif Bengali",serif}
+button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
 </style>
 </head>
 <body>
@@ -176,8 +185,8 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
         <a class="btn btn-ghost" id="heroFacebook" target="_blank" rel="noopener">f Facebook</a>
       </div>
       <div class="stats">
-        <div><b id="statVideos">0</b><span>নাটক এই site-এ</span></div>
-        <div><b>746K+</b><span>সবচেয়ে বেশি দেখা নাটক</span></div>
+        <div><b id="statTotalViews">…</b><span>Channel-এর মোট views</span></div>
+        <div><b id="statVideos">…</b><span>মোট নাটক</span></div>
         <div><b id="statSubs">171K</b><span>YouTube subscribers</span></div>
       </div>
     </div>
@@ -340,7 +349,6 @@ function render(){
   $('contactPhone').textContent = _phone; $('contactPhone').href = 'https://wa.me/' + _phone.replace(/[^0-9]/g,'');
   $('contactLocation').textContent = cfg.location || 'Dhaka, Bangladesh';
   $('contactYoutube').href = cfg.youtube; $('contactFacebook').href = cfg.facebook;
-  $('statVideos').textContent = (cfg.videos||[]).length;
   const words = ['গ্রামের গল্প','হাসির গল্প','বাংলা নাটক','সফিক','হাসি • সেলিম','Bangla Comedy','Gramer Golpo','নতুন নাটক'];
   const strip = words.map(w=>'<span>✦ <b>'+esc(w)+'</b></span>').join('');
   $('strip').innerHTML = strip + strip;
