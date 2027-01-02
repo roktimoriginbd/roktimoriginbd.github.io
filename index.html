@@ -220,9 +220,9 @@ section{padding:56px 0 8px}
     <div>
       <span class="badge" id="heroBadge"></span>
       <h1 id="heroTitle"></h1>
-      <div style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:clamp(38px,6vw,64px);letter-spacing:2px;line-height:1.12;background:linear-gradient(90deg,#f5c451,#ff4d6d,#e11d48);-webkit-background-clip:text;background-clip:text;color:transparent">ROKTIM ORIGIN BD</div>
-      <div style="letter-spacing:4px;font-size:13px;color:var(--muted);margin:8px 0 4px">OFFICIAL CHANNEL OF <b>AKHIMONI BOX OFFICE</b></div>
-      <div style="margin-top:16px;font-size:12px;letter-spacing:3px;color:var(--muted)">🎭 OUR ARTISTS</div>
+      <div style="font-family:'Hind Siliguri',sans-serif;font-weight:800;font-size:clamp(40px,6vw,68px);letter-spacing:-.5px;line-height:1.12;background:linear-gradient(90deg,#f5c451,#ff4d6d,#e11d48);-webkit-background-clip:text;background-clip:text;color:transparent">ROKTIM ORIGIN BD</div>
+      <div style="letter-spacing:.35em;font-size:13px;font-weight:800;color:#f5c451;margin:10px 0 4px">OFFICIAL CHANNEL OF <b>AKHIMONI BOX OFFICE</b></div>
+      <div style="margin-top:18px;font-size:13px;font-weight:800;letter-spacing:.3em;color:#f5c451">🎭 OUR ARTISTS</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:9px">
         <span class="chip" style="font-weight:700">Sofik</span><span class="chip" style="font-weight:700">Hasi</span><span class="chip" style="font-weight:700">Selim</span><span class="chip" style="font-weight:700">Tuhina</span><span class="chip" style="font-weight:700">Tony</span><span class="chip" style="font-weight:700">Suraiya</span><span class="chip" style="font-weight:700">Chotton</span><span class="chip" style="font-weight:700;color:#f5c451">+ many more</span>
       </div>
@@ -233,8 +233,8 @@ section{padding:56px 0 8px}
         <a class="btn btn-ghost" id="heroFacebook" target="_blank" rel="noopener">f Facebook</a>
       </div>
       <div class="stats">
-        <div><b id="statTotalViews">…</b><span>Channel-এর মোট views</span></div>
-        <div><b id="statVideos">…</b><span>মোট নাটক</span></div>
+        <div><b id="statTotalViews">3.7M</b><span>Channel-এর মোট views</span></div>
+        <div><b id="statVideos">17</b><span>মোট নাটক</span></div>
         <div><b id="statSubs">171K</b><span>YouTube subscribers</span></div>
       </div>
     </div>
@@ -441,12 +441,12 @@ function render(){
 function defaultGallery(){ return Array.from({length:23},(_,i)=>({src:'gallery/g'+(i+1)+'.jpg',size:'s'})); }
 function renderGallery(){
   const g = (cfg.gallery && cfg.gallery.length) ? cfg.gallery : defaultGallery();
-  $('galleryGrid').innerHTML = g.map(x=>'<img loading="lazy" class="sz-'+esc(x.size||'s')+'" src="'+esc(x.src)+'" alt="Roktim Origin BD character" onclick="openLightbox(this.src)">').join('');
+  $('galleryGrid').innerHTML = g.map(x=>'<img loading="lazy" class="sz-'+esc(x.size||'s')+'" style="object-position:'+esc(x.pos||'center')+';transform:scale('+(x.zoom||1)+');filter:brightness('+(x.bright||100)+'%) saturate('+(x.sat||100)+'%) contrast('+(x.contrast||100)+'%)" src="'+esc(x.src)+'" alt="Roktim Origin BD character" onclick="openLightbox(this.src)">').join('');
 }
 function renderVideos(){
   const q = ($('search').value||'').toLowerCase();
   const list = (cfg.videos||[]).filter(v => v.title.toLowerCase().includes(q));
-  $('videoGrid').innerHTML = list.length ? list.map(v =>
+  $('videoGrid').innerHTML = list.length ? list.map((v,i) =>
     '<article class="card" onclick=\'playById("'+esc(v.id)+'")\'><div class="thumb">'+(i<3?'<span class="rank">'+['১','২','৩'][i]+' জনপ্রিয়</span>':'')+'<img loading="lazy" src="'+thumb(v.id)+'" alt=""><i>▶</i></div><div class="card-body"><h3>'+esc(v.title)+'</h3><div class="meta" data-view-id="'+esc(v.id)+'">▶ '+esc(v.views||'YouTube-এ দেখুন')+'</div></div></article>'
   ).join('') : '<div class="empty">কোনো নাটক পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';
 }
@@ -515,12 +515,15 @@ function buildGalleryFields(){
     '<div class="field"><label>ছবি '+(i+1)+' — image link</label><input value="'+esc(x.src)+'" onchange="cfg.gallery['+i+'].src=this.value;render();buildGalleryFields()"></div>' +
     '<div class="field"><label>Size</label><select onchange="cfg.gallery['+i+'].size=this.value;render()">' +
     ['s','m','l'].map(z=>'<option value="'+z+'"'+((x.size||'s')===z?' selected':'')+'>'+({s:'ছোট',m:'মাঝারি (চওড়া)',l:'বড়'})[z]+'</option>').join('') + '</select></div>' +
-    '<div class="row-btns"><button class="mini" onclick="movePhoto('+i+',-1)">↑ উপরে</button><button class="mini" onclick="movePhoto('+i+',1)">↓ নিচে</button><button class="mini danger" onclick="delPhoto('+i+')">🗑 মুছুন</button></div></div>'
+    '<div class="field"><label>ছবির কোন অংশ দেখাবে</label><select onchange="cfg.gallery['+i+'].pos=this.value;render()">' +
+    ['center','top','bottom','left','right'].map(z=>'<option value="'+z+'"'+((x.pos||'center')===z?' selected':'')+'>'+({center:'মাঝখান',top:'উপরের অংশ',bottom:'নিচের অংশ',left:'বাম অংশ',right:'ডান অংশ'})[z]+'</option>').join('') + '</select></div>' +
+    ['zoom','Zoom',50,200,Math.round((x.zoom||1)*100)],['bright','Brightness',50,150,x.bright||100],['sat','Saturation',0,200,x.sat||100],['contrast','Contrast',50,150,x.contrast||100]].map(a=>'<div class="field"><label>'+a[1]+' — '+a[4]+'%</label><input type="range" min="'+a[2]+'" max="'+a[3]+'" value="'+a[4]+'" oninput="cfg.gallery['+i+'].'+a[0]+'='+(a[0]==='zoom'?'this.value/100':'this.value')+';render()" onchange="buildGalleryFields()"></div>').join('') +
+    '<div class="row-btns"><button class="mini" onclick="movePhoto('+i+',-5)">↑ উপরে</button><button class="mini" onclick="movePhoto('+i+',5)">↓ নিচে</button><button class="mini" onclick="movePhoto('+i+',-1)">← বামে</button><button class="mini" onclick="movePhoto('+i+',1)">ডানে →</button><button class="mini danger" onclick="delPhoto('+i+')">🗑 মুছুন</button></div></div>'
   ).join('');
 }
 function addPhoto(){ ensureGallery(); cfg.gallery.push({src:'',size:'s'}); render(); buildGalleryFields(); toast('নতুন ছবি যোগ হয়েছে — image link paste করুন'); }
 function delPhoto(i){ if(confirm('এই ছবিটা মুছে ফেলবেন?')){ cfg.gallery.splice(i,1); render(); buildGalleryFields(); } }
-function movePhoto(i,d){ const j=i+d; if(j<0||j>=cfg.gallery.length) return; [cfg.gallery[i],cfg.gallery[j]]=[cfg.gallery[j],cfg.gallery[i]]; render(); buildGalleryFields(); }
+function movePhoto(i,d){ const j=Math.max(0,Math.min(cfg.gallery.length-1,i+d)); if(j===i) return; const [x]=cfg.gallery.splice(i,1); cfg.gallery.splice(j,0,x); render(); buildGalleryFields(); }
 function cleanCfg(){ const c=JSON.parse(JSON.stringify(cfg)); delete c.newPin; c.videos=(c.videos||[]).map(v=>({id:ytId(v.id),title:v.title,views:v.views||''})).filter((v,i,a)=>v.id && a.findIndex(x=>x.id===v.id)===i); c.gallery=(c.gallery||[]).filter(x=>x.src); return c; }
 async function savePreview(){ await applyNewPin(); cfg=cleanCfg(); localStorage.setItem('roktimOriginCfg', JSON.stringify(cfg)); render(); buildPanel(); toast('✅ Save হয়েছে — এই browser-এ preview দেখাচ্ছে'); }
 async function downloadConfig(){
