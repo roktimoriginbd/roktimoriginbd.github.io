@@ -49,15 +49,144 @@ window.SITE_CONFIG = {
       "views": "170K views"
     },
     {
-      "id": "GFQvrFnN3fQ",
-      "title": "সন্তানহীন গৃহবধূ পার্ট ২ | SontanHin Greho Bodhu",
-      "views": "YouTube-এ দেখুন"
-    },
-    {
       "id": "R6Rh9bUVIr8",
       "title": "চড়ুইভাতির অশরীরী আত্মা | Churui Vati Oshoriri Atta",
       "views": "84K views"
+    },
+    {
+      "id": "SGIbp3d5r9o",
+      "title": "টিকটকার বউয়ে জ্বালা | Video kora bou ",
+      "views": ""
+    },
+    {
+      "id": "pAhg2hdCW2w",
+      "title": "প্রেমের বিয়ে পার্ট ২ | Premer Biye | Hasi Selim Natok | Sofik Natok | Gramergolpo Bangla New Natok",
+      "views": ""
+    },
+    {
+      "id": "I9qybJzJZOE",
+      "title": "প্রতিশোধের আগুন | Protishodher Agun | Hasi Selim Natok | Sofik | GramerGolpo Bangla New Natok 2026",
+      "views": ""
+    },
+    {
+      "id": "QHC-eDw7Luk",
+      "title": "গৃহকর্মীর স্ত্রী আত্মসম্মান | GrihoKormi Stree Attosomman | Hasi Selim Natok | Gramergolpo New Natok",
+      "views": ""
+    },
+    {
+      "id": "-gSHEFGz1OA",
+      "title": "অভাবী আর অসহায়ত্ব | Ovabi Ar Oshohaiotto | Hasi Selim Natok | Gramegolpo Bangla New Natok 2026",
+      "views": ""
+    },
+    {
+      "id": "zedxKgjtmL0",
+      "title": "অটুট ভালোবাসা | Otut Valobasha | Selim Hasi Natok | Sofik Natok | Gramegolpo Bangla New Natok 2026",
+      "views": ""
+    },
+    {
+      "id": "GYNwMIVgueI",
+      "title": "ভিন্ন আবরণে প্রেম | Vinno Aboroni Prem | Selim Hasi Natok | Gramegolpo Bangla Action Lovestory Natok",
+      "views": ""
+    },
+    {
+      "id": "7ZwwUL9OiCw",
+      "title": "ফেরিওয়ালার ভালোবাসা | FeriWala Valobasha | Hasi Selim Natok | Gramegolpo Bangla New Lovestory Natok",
+      "views": ""
     }
   ],
-  "adminPinHash": "86f849b40168d9af8a2cac9d7900cf226ba75c4f04e46c7cab0c7c367621211d"
+  "adminPinHash": "86f849b40168d9af8a2cac9d7900cf226ba75c4f04e46c7cab0c7c367621211d",
+  "gallery": [
+    {
+      "src": "gallery/g1.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g2.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g3.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g4.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g5.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g6.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g7.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g8.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g9.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g10.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g11.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g12.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g13.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g14.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g15.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g16.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g17.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g18.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g19.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g20.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g21.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g22.jpg",
+      "size": "s"
+    },
+    {
+      "src": "gallery/g23.jpg",
+      "size": "s"
+    }
+  ]
 };
