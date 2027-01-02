@@ -440,12 +440,14 @@ function render(){
 }
 function defaultGallery(){ return Array.from({length:23},(_,i)=>({src:'gallery/g'+(i+1)+'.jpg',size:'s'})); }
 function renderGallery(){
-  const g = (cfg.gallery && cfg.gallery.length) ? cfg.gallery : defaultGallery();
+  const gg=(cfg.gallery||[]).filter(x=>x&&x.src); const g = gg.length ? gg : defaultGallery();
   $('galleryGrid').innerHTML = g.map(x=>'<img loading="lazy" class="sz-'+esc(x.size||'s')+'" style="object-position:'+esc(x.pos||'center')+';transform:scale('+(x.zoom||1)+');filter:brightness('+(x.bright||100)+'%) saturate('+(x.sat||100)+'%) contrast('+(x.contrast||100)+'%)" src="'+esc(x.src)+'" alt="Roktim Origin BD character" onclick="openLightbox(this.src)">').join('');
 }
+const DEFAULT_VIDEOS=[{id:'rTMxaH7ev6U',title:'ক্ষমতার দাপট | Khomota Dapot',views:'807K views'},{id:'6dnBiwa-AUo',title:'দুর্ভাগা মা | Durvaga Ma',views:'567K views'},{id:'G_Edemwvguw',title:'আধুনিক বউয়ের বোন | Modern Bouer Bon',views:'389K views'},{id:'uSz4kWWDooo',title:'ভোজনরসিক জামাই | Vijon Roshik Jamai',views:'381K views'},{id:'Be71SA3A-Cc',title:'তোর পথ চেয়ে | Tor Poth Cheye',views:'339K views'},{id:'J1j4SH9QoaM',title:'বোকা ছেলের প্রেম | Boka Chele Prem',views:'170K views'},{id:'GFQvrFnN3fQ',title:'সন্তানহীন গৃহবধূ পার্ট ২ | SontanHin Greho Bodhu',views:''},{id:'R6Rh9bUVIr8',title:'চড়ুইভাতির অশরীরী আত্মা | Churui Vati Oshoriri Atta',views:'84K views'}];
+function siteVideos(){ const v=(cfg.videos||[]).filter(x=>x&&ytId(x.id)); return v.length>1?v:DEFAULT_VIDEOS; }
 function renderVideos(){
   const q = ($('search').value||'').toLowerCase();
-  const list = (cfg.videos||[]).filter(v => !(v.title||'').includes('কাকা ভাইপো বন্ধুত্ব')).filter(v => (v.title||'').toLowerCase().includes(q));
+  const list = siteVideos().filter(v => !(v.title||'').includes('কাকা ভাইপো বন্ধুত্ব')).filter(v => (v.title||'').toLowerCase().includes(q));
   $('videoGrid').innerHTML = list.length ? list.map((v,i) =>
     '<article class="card" onclick=\'playById("'+esc(v.id)+'")\'><div class="thumb">'+(i<3?'<span class="rank">'+['১','২','৩'][i]+' জনপ্রিয়</span>':'')+'<img loading="lazy" src="'+thumb(v.id)+'" alt=""><i>▶</i></div><div class="card-body"><h3>'+esc(v.title)+'</h3><div class="meta" data-view-id="'+esc(v.id)+'">▶ '+esc(v.views||'YouTube-এ দেখুন')+'</div></div></article>'
   ).join('') : '<div class="empty">কোনো নাটক পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';
