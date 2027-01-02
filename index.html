@@ -171,12 +171,13 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
 .hero p,.section-head p{font-size:18px;line-height:1.75}
 .stat b,.stats b{font-family:"Noto Serif Bengali",serif}
 button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
+.chip{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#top"><img class="logo-img" src="logo.png" alt="Roktim Origin BD logo"><span><span id="logoTitle">Roktim Origin BD</span><small id="logoTag">Drama &amp; Entertainment</small></span></a>
-  <nav class="nav-links"><a href="#videos">নাটক</a><a href="#upcoming">আসছে</a><a href="#gallery">গ্যালারি</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a></nav>
+  <nav class="nav-links"><a href="#videos">নাটক</a><a href="#upcoming">আসছে</a><a href="#gallery">গ্যালারি</a><a href="#production-house">Production House</a><a href="#about">আমাদের সম্পর্কে</a><a href="#contact">যোগাযোগ</a></nav>
   <span style="margin-left:auto;display:flex;gap:9px" id="navBtns">
     <a class="btn btn-accent btn-small" id="navSubscribe" target="_blank" rel="noopener">▶ Subscribe</a>
   </span>
@@ -222,8 +223,26 @@ button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
   </section>
 
   <section id="gallery">
-    <div class="sec-head"><div><h2>📸 আমাদের প্রযোজনা</h2><p>Roktim Origin BD — Stories That Connect People.</p></div></div>
+    <div class="sec-head"><div><h2>📸 আমাদের প্রযোজনা</h2><p>Roktim Origin BD — Stories That Connect People.<br>Produced by <b>AKHIMONI BOX OFFICE</b> — Our Own Production House</p></div></div>
     <div class="gallery" id="galleryGrid"></div>
+  </section>
+
+  <section id="production-house">
+    <div class="sec-head"><div><h2>🏭 Our Production House</h2><p>আমাদের নিজস্ব প্রযোজনা প্রতিষ্ঠান</p></div></div>
+    <div class="panel" style="text-align:center;padding:34px 22px">
+      <img src="akhimoni-logo.png" alt="AKHIMONI BOX OFFICE — Production House logo" style="width:min(420px,88%);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.45)">
+      <h3 style="margin:22px 0 8px;font-size:26px">AKHIMONI BOX OFFICE</h3>
+      <p style="max-width:760px;margin:0 auto;line-height:1.8"><b>Roktim Origin BD</b> is the official YouTube channel of <b>Akhimoni Box Office</b>, our own production house and main production team. Every natok published on Roktim Origin BD is originally produced by the Akhimoni Box Office team — our own stories, our own actors, our own shooting and our own editing. The <b>AKHIMONI BOX OFFICE</b> logo and watermark seen in our videos is our own production house logo.</p>
+      <p style="max-width:760px;margin:14px auto 0;line-height:1.8;color:var(--muted)">Roktim Origin BD হলো আমাদের নিজস্ব production house <b>Akhimoni Box Office</b>-এর official channel। এই channel-এর সব নাটক আমাদের নিজের team দিয়েই তৈরি — নিজেদের গল্প, নিজেদের অভিনয়শিল্পী, নিজেদের shooting ও editing।</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px">
+        <span class="chip">🎬 Directors: Anisur Rahaman &amp; Bapan Khamaru</span>
+        <span class="chip">🎥 D.O.P: Bapan Khamaru &amp; Anisur Rahaman</span>
+        <span class="chip">✍️ Writers: Maker Sk &amp; Anisur Rahaman</span>
+        <span class="chip">✂️ Edited by: Abdullah Roktim</span>
+        <span class="chip">🔊 Sound Design: Anisur Rahaman</span>
+        <span class="chip">🧭 Management: Sabir Ahamed</span>
+      </div>
+    </div>
   </section>
 
   <section id="about">
@@ -246,7 +265,7 @@ button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
 
   <section>
     <div class="panel"><h3>© Content Ownership</h3>
-    <p class="own"><span class="brandName"></span> respects intellectual property rights and is committed to responsible content publishing. Original productions created by <span class="brandName"></span> and its production team are protected under applicable copyright laws and agreements. Unauthorized copying, redistribution, or commercial use of our original content without appropriate permission is not permitted. For copyright-related enquiries or licensing requests, please contact us through our official platforms<span id="emailLine"></span>.</p></div>
+    <p class="own"><span class="brandName"></span> respects intellectual property rights and is committed to responsible content publishing. Original productions created by <span class="brandName"></span> and its own production house, <b>Akhimoni Box Office</b>, are protected under applicable copyright laws and agreements. Unauthorized copying, redistribution, or commercial use of our original content without appropriate permission is not permitted. For copyright-related enquiries or licensing requests, please contact us through our official platforms<span id="emailLine"></span>.</p></div>
   </section>
 
   <section id="contact">
@@ -273,7 +292,7 @@ button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
 </main>
 
 <footer><div class="wrap foot">
-  <div><img class="logo-img foot-logo" src="logo.png" alt="Roktim Origin BD logo" style="width:72px;height:72px;margin-bottom:10px"><br><b class="brandName"></b><br><span id="footTag"></span><br>Stories That Connect People.<br>Official Platforms: YouTube | Facebook | Website<br>© <span id="year"></span> <span class="brandName"></span>. All Rights Reserved.</div>
+  <div><img class="logo-img foot-logo" src="logo.png" alt="Roktim Origin BD logo" style="width:72px;height:72px;margin-bottom:10px"><br><b class="brandName"></b><br><span id="footTag"></span><br>Stories That Connect People.<br>Produced by <b>AKHIMONI BOX OFFICE</b> — Our Own Production House<br>Official Platforms: YouTube | Facebook | Website<br>© <span id="year"></span> <span class="brandName"></span>. All Rights Reserved.</div>
   <div class="foot-links">
     <a id="footYoutube" target="_blank" rel="noopener">YouTube</a>
     <a id="footFacebook" target="_blank" rel="noopener">Facebook</a>
