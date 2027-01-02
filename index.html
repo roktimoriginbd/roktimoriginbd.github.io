@@ -43,13 +43,13 @@ async function liveViews(){
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#e11d48;--bg:#12060a;--bg2:#1d0a12;--card:#241019;--text:#fff7f8;--muted:#d8b7bf;--line:rgba(255,255,255,.12);--gold:#fbbf24}
+:root{--accent:#e11d48;--bg:#120a0d;--bg2:#1e1216;--card:#1e1216;--surface:#1e1216;--surface2:#2a181f;--text:#fdf6ec;--muted:#c9b3ac;--line:#3d242c;--gold:#f5c451;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;font-size:17px;line-height:1.65;letter-spacing:.1px;background:radial-gradient(1000px 500px at 85% -10%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 60%),radial-gradient(800px 420px at -10% 20%,rgba(251,191,36,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));color:var(--text);min-height:100vh}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(18,6,10,.82);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);background:rgba(18,10,13,.92);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:14px;padding:12px 0}
 .logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.2px}
 .logo-mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:25px;color:#fff;background:linear-gradient(135deg,var(--accent),#7f1d1d);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 55%,transparent)}
@@ -172,6 +172,38 @@ input[type=color]{width:52px;height:42px;border:0;background:none;cursor:pointer
 .stat b,.stats b{font-family:"Noto Serif Bengali",serif}
 button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
 .chip{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+/* preview-matched design */
+body{background:#120a0d;color:#fdf6ec}
+header{background:rgba(18,10,13,.92)}
+.badge{background:rgba(0,0,0,.4);border-color:rgba(245,196,81,.5);color:#f5c451}
+.strip{background:#1e1216}
+.strip span{color:#fdf6ec}.strip b{color:#f5c451}
+.card,.panel,.contact-card,.do div{background:#1e1216}
+.card:hover{border-color:#e11d48}
+.meta{color:#c9b3ac}
+.search{background:#1e1216}
+.upcoming{background:linear-gradient(120deg,#2a181f,#1e1216)}
+.upcoming p{color:#c9b3ac}
+#production-house .panel{background:linear-gradient(180deg,#2a181f,#1e1216)}
+.chip{background:rgba(0,0,0,.4)}
+.cta{background:#1e1216}
+footer{background:#1e1216}
+.btn-accent{background:#e11d48}
+.btn-ghost{background:rgba(0,0,0,.4)}
+.nav-links a:hover{color:#e11d48}
+.sheet{background:#1e1216}
+/* A-Z preview parity */
+.wrap{max-width:1152px;padding:0 16px}
+section{padding:56px 0 8px}
+.strip div{animation-duration:44s}
+.gallery{grid-template-columns:repeat(5,1fr);gap:12px}
+.gallery img{aspect-ratio:3/4}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.gallery{grid-template-columns:repeat(3,1fr);gap:10px}}
+.rank{position:absolute;left:12px;top:12px;background:#f5c451;color:#000;font-size:12px;font-weight:900;border-radius:999px;padding:4px 10px}
+#gallery,#about{background:#1e1216;border-top:1px solid #3d242c;margin-top:52px;padding-bottom:52px}
+.card,.panel,.contact-card{border-radius:16px}
+.upcoming,#production-house .panel{border-radius:24px}
 </style>
 </head>
 <body>
@@ -188,11 +220,11 @@ button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
     <div>
       <span class="badge" id="heroBadge"></span>
       <h1 id="heroTitle"></h1>
-      <div style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:clamp(38px,6vw,64px);letter-spacing:2px;line-height:1.12;background:linear-gradient(180deg,#fff,#fda4af);-webkit-background-clip:text;background-clip:text;color:transparent">ROKTIM ORIGIN BD</div>
+      <div style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:clamp(38px,6vw,64px);letter-spacing:2px;line-height:1.12;background:linear-gradient(90deg,#f5c451,#ff4d6d,#e11d48);-webkit-background-clip:text;background-clip:text;color:transparent">ROKTIM ORIGIN BD</div>
       <div style="letter-spacing:4px;font-size:13px;color:var(--muted);margin:8px 0 4px">OFFICIAL CHANNEL OF <b>AKHIMONI BOX OFFICE</b></div>
       <div style="margin-top:16px;font-size:12px;letter-spacing:3px;color:var(--muted)">🎭 OUR ARTISTS</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:9px">
-        <span class="chip" style="font-weight:700">Sofik</span><span class="chip" style="font-weight:700">Hasi</span><span class="chip" style="font-weight:700">Selim</span><span class="chip" style="font-weight:700">Tuhina</span><span class="chip" style="font-weight:700">Tony</span><span class="chip" style="font-weight:700">Suraiya</span><span class="chip" style="font-weight:700">Chotton</span><span class="chip" style="font-weight:700;color:#fda4af">+ many more</span>
+        <span class="chip" style="font-weight:700">Sofik</span><span class="chip" style="font-weight:700">Hasi</span><span class="chip" style="font-weight:700">Selim</span><span class="chip" style="font-weight:700">Tuhina</span><span class="chip" style="font-weight:700">Tony</span><span class="chip" style="font-weight:700">Suraiya</span><span class="chip" style="font-weight:700">Chotton</span><span class="chip" style="font-weight:700;color:#f5c451">+ many more</span>
       </div>
       <p id="heroText"></p>
       <div class="hero-btns">
@@ -237,7 +269,7 @@ button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
     <div class="sec-head"><div><h2>🏭 Our Production House</h2><p>আমাদের নিজস্ব প্রযোজনা প্রতিষ্ঠান</p></div></div>
     <div class="panel" style="text-align:center;padding:34px 22px">
       <img src="akhimoni-logo.png" alt="AKHIMONI BOX OFFICE — Production House logo" style="width:min(420px,88%);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.45)">
-      <div style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:clamp(34px,6vw,54px);letter-spacing:2px;line-height:1.15;margin:24px 0 2px;background:linear-gradient(180deg,#fff,#fda4af);-webkit-background-clip:text;background-clip:text;color:transparent">ROKTIM ORIGIN BD</div>
+      <div style="font-family:'Noto Serif Bengali',serif;font-weight:800;font-size:clamp(34px,6vw,54px);letter-spacing:2px;line-height:1.15;margin:24px 0 2px;background:linear-gradient(90deg,#f5c451,#ff4d6d,#e11d48);-webkit-background-clip:text;background-clip:text;color:transparent">ROKTIM ORIGIN BD</div>
       <div style="letter-spacing:4px;font-size:13px;color:var(--muted);margin-bottom:14px">OFFICIAL CHANNEL OF <b>AKHIMONI BOX OFFICE</b></div>
       <h3 style="margin:8px 0 8px;font-size:26px"><b>AKHIMONI BOX OFFICE</b></h3>
       <p style="max-width:760px;margin:0 auto;line-height:1.8"><b>Roktim Origin BD</b> is the official YouTube channel of <b>Akhimoni Box Office</b>, our own production house and main production team. Every natok published on Roktim Origin BD is originally produced by the <b>Akhimoni Box Office</b> team — our own stories, our own actors, our own shooting and our own editing. The <b>AKHIMONI BOX OFFICE</b> logo and watermark seen in our videos is our own production house logo.</p>
@@ -259,7 +291,7 @@ button,input,textarea,select{font-family:"Hind Siliguri",sans-serif}
         <span class="chip" style="font-size:16px;font-weight:700">Tony</span>
         <span class="chip" style="font-size:16px;font-weight:700">Suraiya</span>
         <span class="chip" style="font-size:16px;font-weight:700">Chotton</span>
-        <span class="chip" style="font-size:16px;font-weight:700;color:#fda4af">+ many more</span>
+        <span class="chip" style="font-size:16px;font-weight:700;color:#f5c451">+ many more</span>
       </div>
     </div>
   </section>
@@ -415,7 +447,7 @@ function renderVideos(){
   const q = ($('search').value||'').toLowerCase();
   const list = (cfg.videos||[]).filter(v => v.title.toLowerCase().includes(q));
   $('videoGrid').innerHTML = list.length ? list.map(v =>
-    '<article class="card" onclick=\'playById("'+esc(v.id)+'")\'><div class="thumb"><img loading="lazy" src="'+thumb(v.id)+'" alt=""><i>▶</i></div><div class="card-body"><h3>'+esc(v.title)+'</h3><div class="meta" data-view-id="'+esc(v.id)+'">▶ '+esc(v.views||'YouTube-এ দেখুন')+'</div></div></article>'
+    '<article class="card" onclick=\'playById("'+esc(v.id)+'")\'><div class="thumb">'+(i<3?'<span class="rank">'+['১','২','৩'][i]+' জনপ্রিয়</span>':'')+'<img loading="lazy" src="'+thumb(v.id)+'" alt=""><i>▶</i></div><div class="card-body"><h3>'+esc(v.title)+'</h3><div class="meta" data-view-id="'+esc(v.id)+'">▶ '+esc(v.views||'YouTube-এ দেখুন')+'</div></div></article>'
   ).join('') : '<div class="empty">কোনো নাটক পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';
 }
 $('search').addEventListener('input', renderVideos);
@@ -467,10 +499,11 @@ function buildVideoFields(){
   $('videoFields').innerHTML = (cfg.videos||[]).map((v,i) =>
     '<div class="vid-edit"><img src="'+thumb(v.id)+'" alt="">' +
     '<div class="field"><label>Video '+(i+1)+' — Title</label><input value="'+esc(v.title)+'" oninput="cfg.videos['+i+'].title=this.value;render()"></div>' +
-    '<div class="field"><label>YouTube link</label><input value="https://youtu.be/'+esc(v.id)+'" onchange="cfg.videos['+i+'].id=ytId(this.value);render();buildVideoFields()"></div>' +
+    '<div class="field"><label>YouTube link</label><input value="https://youtu.be/'+esc(v.id)+'" onchange="setVideoId('+i+',this.value)"></div>' +
     '<div class="row-btns"><button class="mini" onclick="moveVideo('+i+',-1)">↑ উপরে</button><button class="mini" onclick="moveVideo('+i+',1)">↓ নিচে</button><button class="mini danger" onclick="delVideo('+i+')">🗑 মুছুন</button></div></div>'
   ).join('');
 }
+function setVideoId(i,val){ const id=ytId(val); const dup=cfg.videos.some((v,j)=>j!==i && ytId(v.id)===id && id); if(dup){ alert('এই video-টা আগেই যোগ করা আছে — একই video দুইবার যোগ করা যাবে না।'); buildVideoFields(); return; } cfg.videos[i].id=id; render(); buildVideoFields(); }
 function addVideo(){ cfg.videos.push({id:'',title:'নতুন নাটকের নাম',views:''}); render(); buildVideoFields(); toast('নতুন video যোগ হয়েছে — YouTube link paste করুন'); }
 function delVideo(i){ if(confirm('এই video-টা মুছে ফেলবেন?')){ cfg.videos.splice(i,1); render(); buildVideoFields(); } }
 function moveVideo(i,d){ const j=i+d; if(j<0||j>=cfg.videos.length) return; [cfg.videos[i],cfg.videos[j]]=[cfg.videos[j],cfg.videos[i]]; render(); buildVideoFields(); }
@@ -488,7 +521,7 @@ function buildGalleryFields(){
 function addPhoto(){ ensureGallery(); cfg.gallery.push({src:'',size:'s'}); render(); buildGalleryFields(); toast('নতুন ছবি যোগ হয়েছে — image link paste করুন'); }
 function delPhoto(i){ if(confirm('এই ছবিটা মুছে ফেলবেন?')){ cfg.gallery.splice(i,1); render(); buildGalleryFields(); } }
 function movePhoto(i,d){ const j=i+d; if(j<0||j>=cfg.gallery.length) return; [cfg.gallery[i],cfg.gallery[j]]=[cfg.gallery[j],cfg.gallery[i]]; render(); buildGalleryFields(); }
-function cleanCfg(){ const c=JSON.parse(JSON.stringify(cfg)); delete c.newPin; c.videos=(c.videos||[]).map(v=>({id:ytId(v.id),title:v.title,views:v.views||''})).filter(v=>v.id); c.gallery=(c.gallery||[]).filter(x=>x.src); return c; }
+function cleanCfg(){ const c=JSON.parse(JSON.stringify(cfg)); delete c.newPin; c.videos=(c.videos||[]).map(v=>({id:ytId(v.id),title:v.title,views:v.views||''})).filter((v,i,a)=>v.id && a.findIndex(x=>x.id===v.id)===i); c.gallery=(c.gallery||[]).filter(x=>x.src); return c; }
 async function savePreview(){ await applyNewPin(); cfg=cleanCfg(); localStorage.setItem('roktimOriginCfg', JSON.stringify(cfg)); render(); buildPanel(); toast('✅ Save হয়েছে — এই browser-এ preview দেখাচ্ছে'); }
 async function downloadConfig(){
   await applyNewPin(); cfg=cleanCfg(); localStorage.setItem('roktimOriginCfg', JSON.stringify(cfg)); render();
