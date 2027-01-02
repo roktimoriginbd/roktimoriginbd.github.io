@@ -436,7 +436,7 @@ function render(){
   const f = (cfg.videos||[])[0];
   $('featured').innerHTML = f ? '<img src="'+thumb(f.id)+'" alt=""><span class="play"><i>▶</i></span><span class="featured-label"><small>⭐ সবচেয়ে জনপ্রিয়</small>'+esc(f.title)+'</span>' : '';
   $('featured').onclick = () => f && play(f);
-  renderVideos(); renderGallery();
+  try{renderVideos()}catch(e){} try{renderGallery()}catch(e){}
 }
 function defaultGallery(){ return Array.from({length:23},(_,i)=>({src:'gallery/g'+(i+1)+'.jpg',size:'s'})); }
 function renderGallery(){
@@ -445,7 +445,7 @@ function renderGallery(){
 }
 function renderVideos(){
   const q = ($('search').value||'').toLowerCase();
-  const list = (cfg.videos||[]).filter(v => !v.title.includes('কাকা ভাইপো বন্ধুত্ব')).filter(v => v.title.toLowerCase().includes(q));
+  const list = (cfg.videos||[]).filter(v => !(v.title||'').includes('কাকা ভাইপো বন্ধুত্ব')).filter(v => (v.title||'').toLowerCase().includes(q));
   $('videoGrid').innerHTML = list.length ? list.map((v,i) =>
     '<article class="card" onclick=\'playById("'+esc(v.id)+'")\'><div class="thumb">'+(i<3?'<span class="rank">'+['১','২','৩'][i]+' জনপ্রিয়</span>':'')+'<img loading="lazy" src="'+thumb(v.id)+'" alt=""><i>▶</i></div><div class="card-body"><h3>'+esc(v.title)+'</h3><div class="meta" data-view-id="'+esc(v.id)+'">▶ '+esc(v.views||'YouTube-এ দেখুন')+'</div></div></article>'
   ).join('') : '<div class="empty">কোনো নাটক পাওয়া যায়নি। অন্য নামে খুঁজুন।</div>';
