@@ -405,6 +405,9 @@ let toastT;
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'),3400); }
 
 function render(){
+const FALLBACK={siteTitle:'Roktim Origin BD',tagline:'Official Bangladeshi Drama & Entertainment',heroBadge:'🎬 গ্রামের গল্প • হাসির গল্প • বাংলা নাটক',heroTitle:'গ্রামের হাসি, মনের গল্প',heroText:'সফিক, হাসি ও সেলিমের গ্রামবাংলার হাসি-কান্না, প্রেম আর জীবনের গল্প নিয়ে আমাদের প্রতিটি নাটক। নতুন নাটক সবার আগে দেখতে Subscribe করে সঙ্গে থাকুন।',about:'Roktim Origin BD is the official YouTube channel of Akhimoni Box Office, a Bangladeshi drama and entertainment production brand.',mission:'Engaging Bengali entertainment and meaningful stories for every family.',vision:'A recognizable and trusted Bangladeshi entertainment production brand.',upcomingTitle:'সন্তানহীন গৃহবধূ পার্ট ২',upcomingText:'শীঘ্রই আসছে Roktim Origin BD-তে।',youtube:'https://youtube.com/@roktimoriginbd',facebook:'https://facebook.com/roktimoriginBD',email:'roktimbusiness160@gmail.com',phone:'+8801878901122',location:'Dhaka, Bangladesh'};
+for(const k in FALLBACK) if(!cfg[k]) cfg[k]=FALLBACK[k];
+
   document.documentElement.style.setProperty('--accent', cfg.accent || '#e11d48');
   document.title = cfg.siteTitle + ' — ' + cfg.tagline;
   $('logoTitle').textContent = cfg.siteTitle;
